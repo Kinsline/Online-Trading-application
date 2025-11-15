@@ -19,7 +19,7 @@ public class PortfolioService {
     
 
     public BigDecimal getTotal(UUID userId) {
-        return holdingRepo.findByUserId(userId)
+        return holdingRepo.findById(userId)
                 .stream()
                 .map(h -> market.getPrice(h.getSymbol()).multiply(h.getQuantity()))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);

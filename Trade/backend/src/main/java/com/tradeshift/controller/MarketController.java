@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/api/market")
-@CrossOrigin(origins = "http://localhost:5173") // adjust as per frontend
+@CrossOrigin(origins = "http://localhost:5174") // adjust as per frontend
 public class MarketController {
 
     private final MarketDataService marketService;

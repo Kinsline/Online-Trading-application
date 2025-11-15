@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-@CrossOrigin(origins = "http://localhost:5173") // or 5174 if that’s your port
+@CrossOrigin(origins = "http://localhost:5174") // or 5174 if that’s your port
 @RestController
 @RequestMapping("/orders")
 public class OrderController {

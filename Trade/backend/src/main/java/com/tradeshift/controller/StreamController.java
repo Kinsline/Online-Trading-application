@@ -10,6 +10,7 @@ import java.util.concurrent.*;
 
 @RestController
 @RequestMapping("/api")
+@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:5174"})
 public class StreamController {
 
     private final List<String> symbols = List.of("AAPL", "TSLA", "GOOGL", "AMZN");
@@ -40,9 +41,8 @@ public class StreamController {
                         );
 
                         emitter.send(SseEmitter.event().name("price").data(tick));
-                        Thread.sleep(200);
+                        Thread.sleep(500);
                     }
-                    Thread.sleep(800);
                 }
             } catch (IOException e) {
                 System.out.println("Client disconnected: " + e.getMessage());

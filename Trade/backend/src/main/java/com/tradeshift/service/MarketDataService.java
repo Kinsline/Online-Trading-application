@@ -13,13 +13,13 @@ public class MarketDataService {
     private final WebClient wc;
 
     @Value("${finnhub.api.key:}")
-    private String apiKey; // inject from application.properties
+    private String apiKey; 
 
     public MarketDataService() {
         this.wc = WebClient.create("https://finnhub.io/api/v1");
     }
 
-    // ✅ Fetch current stock price safely
+  
     public BigDecimal getPrice(String symbol) {
         try {
             QuoteResponse r = wc.get()
@@ -31,7 +31,7 @@ public class MarketDataService {
                     .bodyToMono(QuoteResponse.class)
                     .block();
 
-            // ✅ Ensure r and its field 'c' are not null
+            
             if (r != null && r.getC() != null) {
                 return BigDecimal.valueOf(r.getC());
             } else {
@@ -45,7 +45,7 @@ public class MarketDataService {
         }
     }
 
-    // ✅ Optional: search company by keyword
+   
     public Object searchStocks(String query) {
         if (apiKey == null || apiKey.isBlank()) {
             return Map.of("error", "Finnhub API key missing");
